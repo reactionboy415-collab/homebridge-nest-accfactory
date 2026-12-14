@@ -154,8 +154,6 @@ function discoverDevices(rawData, deviceModules, accounts = undefined, log = und
           if (
             typeof identity?.serialNumber !== 'string' ||
             identity.serialNumber.trim() === '' ||
-            typeof identity.name !== 'string' ||
-            identity.name.trim() === '' ||
             identity.type !== type
           ) {
             continue;
@@ -166,7 +164,7 @@ function discoverDevices(rawData, deviceModules, accounts = undefined, log = und
               priority: view.priority,
               data: {
                 serialNumber: identity.serialNumber,
-                name: identity.name,
+                name: typeof identity.name === 'string' && identity.name.trim() !== '' ? identity.name.trim() : identity.serialNumber,
                 type: identity.type,
                 ...(typeof identity.model === 'string' && identity.model.trim() !== '' ? { model: identity.model.trim() } : {}),
                 ...(typeof identity.softwareVersion === 'string' && identity.softwareVersion.trim() !== ''
